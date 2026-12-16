@@ -1,3 +1,9 @@
+## 1.0.6 (2026-12-16)
+
+### 🧱 Updated Dependencies
+
+- Updated @govuk-one-login/cri-test-resources-helpers to 2.0.0
+
 ## 1.0.5 (2026-08-11)
 
 ### 🧱 Updated Dependencies

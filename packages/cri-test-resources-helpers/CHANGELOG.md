@@ -1,3 +1,13 @@
+# 2.0.0 (2026-12-16)
+
+### 🚀 Features
+
+- **test-resources-helpers:** poll session-less audit events ([9e8eb37](https://github.com/govuk-one-login/ipv-cri-ts-common/commit/9e8eb37))
+
+### ❤️ Thank You
+
+- Nathaniel Steers
+
 ## 1.0.3 (2026-06-04)
 
 ### 🧱 Updated Dependencies
