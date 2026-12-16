@@ -26,7 +26,7 @@ jobs:
       - name: Run pre-commit
         uses: govuk-one-login/github-actions/code-quality/run-pre-commit@29b14fef4e6a98834b6f08ce3120d936b62748a6
         with:
-          node-version: 22
+          node-version-file: ".nvmrc"
           npm-version: 11
           install-dependencies: true
           run-build: true
@@ -38,14 +38,13 @@ jobs:
     outputs:
       coverage-artifact-id: ${{ steps.upload-artifacts.outputs.artifact-id }}
     steps:
-      - name: Run tests
-        if: ${{ github.event_name == 'pull_request' }}
+      - name: Set up repository
         uses: govuk-one-login/github-actions/node/run-script@cc6fa2aee0ba0d759bbb8ff8a3530cd228035b53
         with:
           fetch-depth: 0
-          node-version: 22
+          node-version-file: ".nvmrc"
           npm-version: 11
-          run-build: true
+          script: npm run build
 
       - name: Set the base and head SHAs for the nx affected commands in CI
         uses: nrwl/nx-set-shas@3e9ad7370203c1e93d109be57f3b72eb0eb511b1 # v4.4.0
@@ -76,14 +75,13 @@ jobs:
     runs-on: ubuntu-latest
     environment: integration-tests
     steps:
-      - name: Run tests
-        if: ${{ github.event_name == 'pull_request' }}
+      - name: Set up repository
         uses: govuk-one-login/github-actions/node/run-script@cc6fa2aee0ba0d759bbb8ff8a3530cd228035b53
         with:
           fetch-depth: 0
-          node-version: 22
+          node-version-file: ".nvmrc"
           npm-version: 11
-          run-build: true
+          script: npm run build
 
       - name: Set the base and head SHAs for the nx affected commands in CI
         uses: nrwl/nx-set-shas@3e9ad7370203c1e93d109be57f3b72eb0eb511b1 # v4.4.0
